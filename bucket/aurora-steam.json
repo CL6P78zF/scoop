@@ -1,0 +1,33 @@
+{
+    "version": "1.0.0-rc7",
+    "description": "A lightweight native Steam client written in Rust with egui.",
+    "homepage": "https://github.com/mollie2999/Aurora",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/mollie2999/Aurora/releases/download/v1.0.0-rc7/Aurora-1.0.0-rc7-portable.zip",
+            "hash": "b11dbd3045ca1ec85d2e7dbdb5f85be8ac47ee2ee84b1ccd2a45ee32588f936d"
+        }
+    },
+    "bin": "aurora.exe",
+    "shortcuts": [
+        [
+            "aurora.exe",
+            "Aurora"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/mollie2999/Aurora/releases.atom",
+        "regex": "<title>Aurora ([0-9A-Za-z.-]+)</title>"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mollie2999/Aurora/releases/download/v$version/Aurora-$version-portable.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
+}
